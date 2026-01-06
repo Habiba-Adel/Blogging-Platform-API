@@ -1,0 +1,19 @@
+the first thing is related to connecting to mongo atlas database but it gives me authentication error so the wrong was
+in the connection string and that cause when i take it and after i replace the password i donot delete <> this was
+around the password and i not delete it which making the connection string not working and not making postman 
+cannot send any requrests to the server so what i learned is to delete <> after i replace the password in the connection string
+and second things that the authentication error means there is a problem in the linking between the database and the code 
+
+
+the second thing is related to testing not existed posts through using postman i try to update non existed post id
+but there is a problem when trying to get nonexisted id you will need to change one of existed ones and if you change for example
+its last 2 characters with another different characters like "zz" it will not work and will enter in the catch 
+but if you replace them with 2 numbers like "99" it will work normally and tell you that there is no existed post id like that 
+and thats why?
+cause the object id that mongo db auto generate it for you has a special characters its lenght is 24 characters
+and the second thing is it is in hexa and the allowed characters only is 
+0 1 2 3 4 5 6 7 8 9
+a b c d e f
+and this is the only available values we can use them to replace the id to test so teh safier thing is to replace with numbers
+cause all of them valid and this is new thing i learned 
+

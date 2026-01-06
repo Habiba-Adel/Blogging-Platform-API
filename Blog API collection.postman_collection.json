@@ -1,0 +1,211 @@
+{
+	"info": {
+		"_postman_id": "9fc90db9-ce11-413e-b395-3807c79eb5e6",
+		"name": "Blog API collection",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "44858396"
+	},
+	"item": [
+		{
+			"name": "Adding new Post",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"title\": \"Understanding MongoDB Indexes\",\r\n  \"content\": \"Indexes in MongoDB improve query performance and are essential for scalable applications.\",\r\n  \"category\": \"Database\"\r\n}\r\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/post/",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"post",
+						""
+					]
+				},
+				"description": "Creates a new blog post with title, content, category, and optional tags.  \nMethod: POST  \nBody (JSON):  \n{  \n\"title\": \"Node.js REST API with Express\",  \n\"content\": \"This post explains how to build a REST API using Express, MongoDB, and Joi validation.\",  \n\"category\": \"Backend\",  \n\"tags\": \\[\"nodejs\", \"express\", \"mongodb\", \"joi\"\\]  \n}  \nResponse: 201 Created, returns the created post object"
+			},
+			"response": []
+		},
+		{
+			"name": "Getting all existed posts",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/post/",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"post",
+						""
+					]
+				},
+				"description": "Retrieves all posts from the database, sorted by newest first.  \nMethod: GET  \nQuery params: none required  \nResponse: 200 OK, array of post objects"
+			},
+			"response": []
+		},
+		{
+			"name": "Getting specific post by using its ID",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/post/695cc1a52677f91380ec56ea",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"post",
+						"695cc1a52677f91380ec56ea"
+					]
+				},
+				"description": "Retrieves a single post using its ID.  \nMethod: GET  \nURL param: post ID (/:id)  \nResponse:\n\n- 200 OK: returns the post object if found\n    \n- 404 Not Found: if the post with the given ID does not exist"
+			},
+			"response": []
+		},
+		{
+			"name": "update existing post",
+			"request": {
+				"method": "PUT",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"title\": \"hehe\",\r\n  \"content\": \"learning track.\",\r\n  \"category\": \"Backend\",\r\n  \"tags\": [\"nodejs\", \"api\", \"express\"]\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/post/695cc0bc2677f91380ec56e8",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"post",
+						"695cc0bc2677f91380ec56e8"
+					]
+				},
+				"description": "Updates an existing post using its ID.  \nMethod: PUT  \nURL param: post ID (/:id)  \nBody (JSON):  \n{  \n\"title\": \"Updated title\",  \n\"content\": \"Updated content\",  \n\"category\": \"Updated category\",  \n\"tags\": \\[\"updated\",\"tags\"\\]  \n}  \nResponse:\n\n- 200 OK: returns the updated post object\n    \n- 404 Not Found: if the post ID does not exist"
+			},
+			"response": []
+		},
+		{
+			"name": "deleting existing post",
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/post/695cc1a52677f91380ec56ea",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"post",
+						"695cc1a52677f91380ec56ea"
+					]
+				},
+				"description": "Deletes a post by ID.  \nMethod: DELETE  \nURL param: post ID (/:id)  \nResponse:\n\n- 204 No Content: successfully deleted\n    \n- 404 Not Found: if the post ID does not exist"
+			},
+			"response": []
+		},
+		{
+			"name": "testing the validation with using JOI",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"title\": \"No\",\r\n  \"content\": \"Short\",\r\n  \"category\": \"B\"\r\n}\r\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/post/",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"post",
+						""
+					]
+				},
+				"description": "Tests validation errors when creating a post.  \nMethod: POST  \nBody (JSON): send invalid or missing fields (like missing title)  \nResponse:\n\n- 400 Bad Request: returns a validation error message"
+			},
+			"response": []
+		},
+		{
+			"name": "getting posts by searching using term",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/post/?term=backend",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"post",
+						""
+					],
+					"query": [
+						{
+							"key": "term",
+							"value": "backend"
+						}
+					]
+				},
+				"description": "Retrieves posts that match a search term in title, content, or category.  \nMethod: GET  \nQuery param: ?term=keyword  \nResponse:\n\n- 200 OK: array of posts that match the term\n    \n- Empty array: if no post matches"
+			},
+			"response": []
+		},
+		{
+			"name": "getting specific not existed poat",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/post/695cc0bc2677f91380ec5699",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"post",
+						"695cc0bc2677f91380ec5699"
+					]
+				},
+				"description": "Retrieves a post by an ID that does not exist.  \nMethod: GET  \nURL param: post ID (/:id)  \nResponse:\n\n- 404 Not Found: post with the given ID does not exist\n    \n\nand to can test it easily get any of existed posts id and try to replace the last 2 characters with any number from 0 to 9 or by using a,b,c,d,e,f not any other character cause the object id is hex in 24 characters only any other characters will give you internal error"
+			},
+			"response": []
+		}
+	]
+}
